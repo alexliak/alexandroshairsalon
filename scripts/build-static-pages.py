@@ -419,14 +419,14 @@ service_page(
 <p>Ξεκινάμε με λίγη κουβέντα: τι σας ενοχλεί σήμερα, πώς χτενίζεστε στο σπίτι και πόσο συχνά θέλετε να έρχεστε. Μετά προτείνουμε γραμμή και μήκος που θα στέκονται σωστά και όταν τα φορμάρετε μόνη σας.</p>
 <p>Κάνουμε κλασικά και σύγχρονα κουρέματα: butterfly cut, wolf cut, mullet, pixie, bob και lob, curtain bangs, φιλάρισμα για όγκο ή ελάφρυνση, καθαρό φρεσκάρισμα άκρων.</p>
 <h2>Κούρεμα σε μαλλιά με extensions</h2>
-<p>Κουρεύουμε και μαλλιά με extensions, π.χ. butterfly cut, wolf cut ή layers. Το κούρεμα δένει το φυσικό σας μαλλί με τα extensions, ώστε να μη φαίνεται πού τελειώνει το ένα και πού αρχίζει το άλλο, και ολοκληρώνεται με styling που δείχνει το σχήμα. Δεν τοποθετούμε και δεν αφαιρούμε {FQ('extensions', 'extensions')}· κουρεύουμε και χτενίζουμε αυτά που ήδη φοράτε. Όλα για το <a href="/kourema-extensions-athina/">κούρεμα σε extensions</a>.</p>
+<p>Κουρεύουμε και μαλλιά με extensions, π.χ. butterfly cut, layers ή καρέ. Το κούρεμα δένει το φυσικό σας μαλλί με τα extensions, ώστε να μη φαίνεται πού τελειώνει το ένα και πού αρχίζει το άλλο, και ολοκληρώνεται με styling που δείχνει το σχήμα. Δεν τοποθετούμε {FQ('extensions', 'extensions')}· κουρεύουμε και χτενίζουμε αυτά που ήδη φοράτε. Όλα για το <a href="/kourema-extensions-athina/">κούρεμα σε extensions</a>.</p>
 <p>Υπάρχουν δύο επιλογές. <strong>Ίσια &amp; στεγνά μαλλιά</strong> (€{_xo('Ίσια & στεγνά μαλλιά')}, 1 ώρα 30′): έρχεστε με τα μαλλιά ίσια και στεγνά, χωρίς λούσιμο, και κάνουμε κούρεμα και styling. <strong>Με λούσιμο &amp; ίσιωμα</strong> (€{_xo('Με λούσιμο & ίσιωμα')}, 2 ώρες): λούσιμο, ίσιωμα, κούρεμα και styling στο ίσιο. Κλείνεται μόνο με τηλεφώνημα ή μήνυμα στο κομμωτήριο.</p>
 <h2>Πώς θέλετε να φύγετε;</h2>
 <p>Μία τιμή για κάθε μήκος· διαλέγετε μόνο το τέλος. <strong>Χωρίς στέγνωμα</strong>: τα μαλλιά στεγνώνουν φυσικά, ιδανικό για σγουρά. <strong>Στέγνωμα</strong>: με τα χέρια, με πιστολάκι ή φυσούνα, για φυσικό αποτέλεσμα. <strong>Φορμάρισμα</strong>: πιστολάκι και βούρτσα για όγκο και φόρμα. <strong>Χτένισμα</strong>: πλήρες, ίσιο και λείο ή με όγκο και κίνηση, που κρατά συνήθως 2–4 ημέρες.</p>""",
     CUTS + ["Κούρεμα & styling σε extensions", "Φράτζα & αφέλειες", "Ανδρικό κούρεμα", "Ανδρικό με μηχανή", "Παιδικό κούρεμα"],
     [("Πόσο κοστίζει ένα γυναικείο κούρεμα;", f"€{P(CUTS[0])} με φυσικό στέγνωμα, €{P(CUTS[1])} με στέγνωμα, €{P(CUTS[2])} με φορμάρισμα και €{P(CUTS[3])} με πλήρες χτένισμα. Ίδια τιμή για όλα τα μήκη."),
      ("Κάνετε και ανδρικά ή παιδικά κουρέματα;", f"Ναι. Ανδρικό κούρεμα {OP('Ανδρικό κούρεμα','Κλασικό')} (μηνιαίο {OP('Ανδρικό κούρεμα','Μηνιαίο')}), με μηχανή €{P('Ανδρικό με μηχανή')} και παιδικό (έως 12 ετών) €{P('Παιδικό κούρεμα')}."),
-     ("Κουρεύετε μαλλιά με extensions;", f"Ναι, με το «Κούρεμα & styling σε extensions»: €{_xo('Ίσια & στεγνά μαλλιά')} αν έρθετε με ίσια και στεγνά μαλλιά (1 ώρα 30′, χωρίς λούσιμο), €{_xo('Με λούσιμο & ίσιωμα')} με λούσιμο, ίσιωμα, κούρεμα και styling (2 ώρες). Κουρεύουμε π.χ. butterfly cut, wolf cut ή layers, ώστε το φυσικό μαλλί να δένει με τα extensions. Δεν τοποθετούμε και δεν αφαιρούμε extensions. Κλείνεται μόνο με τηλεφώνημα ή μήνυμα στο 210 346 5554."),
+     ("Κουρεύετε μαλλιά με extensions;", f"Ναι, με το «Κούρεμα & styling σε extensions»: €{_xo('Ίσια & στεγνά μαλλιά')} αν έρθετε με ίσια και στεγνά μαλλιά (1 ώρα 30′, χωρίς λούσιμο), €{_xo('Με λούσιμο & ίσιωμα')} με λούσιμο, ίσιωμα, κούρεμα και styling (2 ώρες). Κουρεύουμε π.χ. butterfly cut, layers ή καρέ, ώστε το φυσικό μαλλί να δένει με τα extensions. Δεν τοποθετούμε extensions. Κλείνεται μόνο με τηλεφώνημα ή μήνυμα στο 210 346 5554."),
      FAQ_WHEN,
      ("Πρέπει να κλείσω ραντεβού;", "Προτείνουμε ραντεβού για να σας περιμένουμε στην ώρα σας. Κλείνετε online στο alexandroshairsalon.gr/kratisi ή τηλεφωνικά στο 210 346 5554."),
      ("Πού βρίσκεστε;", "Ερυσίχθονος 3-5 στο Θησείο, περίπου 5 λεπτά με τα πόδια από τον σταθμό Θησείο, στο κέντρο της Αθήνας."),
@@ -636,7 +636,7 @@ en_body = f"""
 <section class="block prose">
 <h2>What to expect</h2>
 <p>A haircut is a shape around the face. We start with a short talk about your face, your hair and how you style it, then cut and finish it the way you choose: a natural dry, a brushed blow-dry, or a full blow-out, bouncy or sleek, that usually lasts 2–4 days. We cut classic and current shapes, including butterfly cuts, wolf cuts, mullets, layers, pixie, bob and curtain bangs.</p>
-<p>We also cut and style hair with extensions, so your natural hair blends with the extensions and the shape shows. We don’t fit or remove extensions; we cut and style the ones you wear. Haircut &amp; Styling with Extensions is €{_xo('Ίσια & στεγνά μαλλιά')} if you arrive with hair straight and dry (1 h 30′, no wash), or €{_xo('Με λούσιμο & ίσιωμα')} with wash, straightening, cut and styling (2 h). It is booked only by call or message to the salon. More: <a href="/haircut-hair-extensions-athens/">haircuts for hair with extensions in Athens</a>.</p>
+<p>We also cut and style hair with extensions, so your natural hair blends with the extensions and the shape shows. We don’t fit extensions; we cut and style the ones you wear. Haircut &amp; Styling with Extensions is €{_xo('Ίσια & στεγνά μαλλιά')} if you arrive with hair straight and dry (1 h 30′, no wash), or €{_xo('Με λούσιμο & ίσιωμα')} with wash, straightening, cut and styling (2 h). It is booked only by call or message to the salon. More: <a href="/haircut-hair-extensions-athens/">haircuts for hair with extensions in Athens</a>.</p>
 <p>For colour we use L’Oréal Professionnel and Redken, including ammonia-free options and bleach-free lightening with L’Oréal Blond Studio No Bleach™. Every price includes a set amount of product; anything extra is agreed before we start.</p>
 </section>
 <section class="block"><h2>Questions</h2>{_items}</section>
@@ -837,9 +837,9 @@ b2b_page(
     "Κούρεμα σε extensions · Θησείο, Αθήνα",
     "Κούρεμα σε extensions, <em>χωρίς να φαίνεται πού τελειώνει το φυσικό μαλλί.</em>",
     "Τα extensions θέλουν κούρεμα που τα δένει με το δικό σας μαλλί: σκάλες στα σωστά σημεία, άκρες που δεν δείχνουν «σκαλοπάτι» και styling που δείχνει το σχήμα. Κουρεύουμε και χτενίζουμε τα extensions που ήδη φοράτε.",
-    [f"Από €{XD} · 1 ώρα 30′", "Butterfly, wolf cut, layers, mullet", "Με ραντεβού, τηλεφωνικά ή με μήνυμα", "5′ από τον σταθμό Θησείο"],
+    [f"Από €{XD} · 1 ώρα 30′", "Butterfly, layers, καρέ, mullet", "Με ραντεβού, τηλεφωνικά ή με μήνυμα", "5′ από τον σταθμό Θησείο"],
     f"""<h2>Τι κάνουμε</h2>
-<p>Σχεδιάζουμε το κούρεμα πάνω στο πρόσωπο και στον όγκο που δίνουν τα extensions: butterfly cut, wolf cut, layers, mullet ή καθαρές γραμμές. Κόβουμε έτσι ώστε το φυσικό μαλλί και τα extensions να γίνονται ένα σχήμα, και τελειώνουμε με styling. Δεν τοποθετούμε και δεν αφαιρούμε extensions.</p>
+<p>Σχεδιάζουμε το κούρεμα πάνω στο πρόσωπο και στον όγκο που δίνουν τα extensions: butterfly cut, layers, καρέ, mullet ή καθαρές γραμμές. Κόβουμε έτσι ώστε το φυσικό μαλλί και τα extensions να γίνονται ένα σχήμα, και τελειώνουμε με styling. Δεν τοποθετούμε extensions.</p>
 <h2>Δύο επιλογές</h2>
 <p><strong>Ίσια &amp; στεγνά μαλλιά (€{XD}, 1 ώρα 30′)</strong>: έρχεστε με τα μαλλιά ίσια και στεγνά, χωρίς λούσιμο, και κάνουμε κούρεμα και styling.</p>
 <p><strong>Με λούσιμο &amp; ίσιωμα (€{XW}, 2 ώρες)</strong>: λούσιμο, ίσιωμα, κούρεμα και styling στο ίσιο.</p>
@@ -847,7 +847,7 @@ b2b_page(
 <h2>Ποιος κάνει τη δουλειά</h2>
 <p>{esc(EXPERIENCE_EL)}</p>""",
     ["Κούρεμα & styling σε extensions"],
-    [("Κουρεύετε μαλλιά με extensions;", f"Ναι. Κουρεύουμε και χτενίζουμε τα extensions που ήδη φοράτε, π.χ. butterfly cut, wolf cut ή layers, ώστε το φυσικό μαλλί να δένει με τα extensions. Δεν τοποθετούμε και δεν αφαιρούμε extensions."),
+    [("Κουρεύετε μαλλιά με extensions;", f"Ναι. Κουρεύουμε και χτενίζουμε τα extensions που ήδη φοράτε, π.χ. butterfly cut, layers ή καρέ, ώστε το φυσικό μαλλί να δένει με τα extensions. Δεν τοποθετούμε extensions."),
      ("Πόσο κοστίζει;", f"€{XD} αν έρθετε με ίσια και στεγνά μαλλιά (1 ώρα 30′, χωρίς λούσιμο). €{XW} με λούσιμο, ίσιωμα, κούρεμα και styling (2 ώρες)."),
      ("Πώς πρέπει να έρθω;", "Για την επιλογή χωρίς λούσιμο, με τα μαλλιά ίσια και στεγνά. Αν δεν γίνεται, κλείστε την επιλογή με λούσιμο και ίσιωμα."),
      ("Πώς κλείνω ραντεβού;", "Με τηλεφώνημα στο 210 346 5554 ή μήνυμα στο 698 131 9000 (WhatsApp, Viber). Δεν κλείνεται online."),
@@ -864,9 +864,9 @@ b2b_page(
     "Haircuts for extensions · Thiseio, Athens",
     "Haircuts for extensions, <em>so you can’t tell where your own hair ends.</em>",
     "Extensions need a cut that blends them with your own hair: layers in the right places, ends without a step, and styling that shows the shape. We cut and style the extensions you already wear.",
-    [f"From €{XD} · 1 h 30′", "Butterfly, wolf cut, layers, mullet", "By appointment, call or message", "5′ walk from Thiseio metro"],
+    [f"From €{XD} · 1 h 30′", "Butterfly, layers, bob, mullet", "By appointment, call or message", "5′ walk from Thiseio metro"],
     f"""<h2>What we do</h2>
-<p>We design the cut around your face and the volume your extensions add: a butterfly cut, wolf cut, layers, a mullet or clean lines. We cut so your natural hair and the extensions become one shape, then finish with styling. We don’t fit or remove extensions.</p>
+<p>We design the cut around your face and the volume your extensions add: a butterfly cut, layers, a bob, a mullet or clean lines. We cut so your natural hair and the extensions become one shape, then finish with styling. We don’t fit extensions.</p>
 <h2>Two options</h2>
 <p><strong>Straight, dry hair (€{XD}, 1 h 30′)</strong>: please arrive with your hair straight and dry; no wash. Cut and styling.</p>
 <p><strong>With wash &amp; straightening (€{XW}, 2 h)</strong>: wash, straightening, cut and styling on straight hair.</p>
@@ -874,7 +874,7 @@ b2b_page(
 <h2>Who does the work</h2>
 <p>{esc(EXPERIENCE_EN)}</p>""",
     ["Κούρεμα & styling σε extensions"],
-    [("Do you cut hair with extensions?", "Yes. We cut and style the extensions you already wear, such as butterfly cuts, wolf cuts or layers, blending your natural hair with the extensions. We don’t fit or remove extensions."),
+    [("Do you cut hair with extensions?", "Yes. We cut and style the extensions you already wear, such as butterfly cuts, layers or bobs, blending your natural hair with the extensions. We don’t fit extensions."),
      ("How much does it cost?", f"€{XD} if you arrive with hair straight and dry (1 h 30′, no wash). €{XW} with wash, straightening, cut and styling (2 h)."),
      ("How should I arrive?", "For the no-wash option, with your hair straight and dry. If that isn’t possible, book the option with wash and straightening."),
      ("How do I book?", "Call +30 210 346 5554 or message +30 698 131 9000 on WhatsApp or Viber. It can’t be booked online."),
@@ -1241,9 +1241,9 @@ FAQ_GROUPS = [
  ]),
  ("Κούρεμα", "Haircut", [
   ("Κουρεύετε μαλλιά με extensions;",
-   f"Ναι, με το «Κούρεμα & styling σε extensions». Κουρεύουμε π.χ. butterfly cut, wolf cut ή layers: το κούρεμα δένει το φυσικό μαλλί με τα extensions, ώστε να μη φαίνεται πού τελειώνει το ένα και πού αρχίζει το άλλο. Αν έρθετε με τα μαλλιά ίσια και στεγνά, κούρεμα και styling σε 1 ώρα 30′, χωρίς λούσιμο ({O('Κούρεμα & styling σε extensions','Ίσια & στεγνά μαλλιά')}). Με λούσιμο, ίσιωμα, κούρεμα και styling στο ίσιο, 2 ώρες ({O('Κούρεμα & styling σε extensions','Με λούσιμο & ίσιωμα')}). Δεν τοποθετούμε και δεν αφαιρούμε extensions. Κλείνεται μόνο με τηλεφώνημα ή μήνυμα. Περισσότερα: alexandroshairsalon.gr/kourema-athina",
+   f"Ναι, με το «Κούρεμα & styling σε extensions». Κουρεύουμε π.χ. butterfly cut, layers ή καρέ: το κούρεμα δένει το φυσικό μαλλί με τα extensions, ώστε να μη φαίνεται πού τελειώνει το ένα και πού αρχίζει το άλλο. Αν έρθετε με τα μαλλιά ίσια και στεγνά, κούρεμα και styling σε 1 ώρα 30′, χωρίς λούσιμο ({O('Κούρεμα & styling σε extensions','Ίσια & στεγνά μαλλιά')}). Με λούσιμο, ίσιωμα, κούρεμα και styling στο ίσιο, 2 ώρες ({O('Κούρεμα & styling σε extensions','Με λούσιμο & ίσιωμα')}). Δεν τοποθετούμε extensions. Κλείνεται μόνο με τηλεφώνημα ή μήνυμα. Περισσότερα: alexandroshairsalon.gr/kourema-athina",
    "Do you cut hair with extensions?",
-   f"Yes, with Haircut & Styling with Extensions. We cut butterfly cuts, wolf cuts or layers, blending your natural hair with the extensions. If you arrive with hair straight and dry, cut and styling take 1 h 30′, no wash ({O('Κούρεμα & styling σε extensions','Ίσια & στεγνά μαλλιά')}). With wash, straightening, cut and styling on straight hair, 2 h ({O('Κούρεμα & styling σε extensions','Με λούσιμο & ίσιωμα')}). We don’t fit or remove extensions. Booked only by call or message. More: alexandroshairsalon.gr/hair-salon-athens",
+   f"Yes, with Haircut & Styling with Extensions. We cut butterfly cuts, layers or bobs, blending your natural hair with the extensions. If you arrive with hair straight and dry, cut and styling take 1 h 30′, no wash ({O('Κούρεμα & styling σε extensions','Ίσια & στεγνά μαλλιά')}). With wash, straightening, cut and styling on straight hair, 2 h ({O('Κούρεμα & styling σε extensions','Με λούσιμο & ίσιωμα')}). We don’t fit extensions. Booked only by call or message. More: alexandroshairsalon.gr/hair-salon-athens",
    [("Κούρεμα & styling σε extensions", "Ίσια & στεγνά μαλλιά"), ("Κούρεμα & styling σε extensions", "Με λούσιμο & ίσιωμα")], "extensions"),
  ]),
  ("Χτένισμα", "Blow-dry & styling", [
