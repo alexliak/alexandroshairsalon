@@ -1,6 +1,6 @@
 self.__BUILD_MANIFEST = {
   "/": [
-    "static/chunks/2m-jnh_flb_z9.js"
+    "static/chunks/28ytc2lgms5la.js"
   ],
   "/404": [
     "static/chunks/2dc3z9-t2rhj_.js"
@@ -12,7 +12,7 @@ self.__BUILD_MANIFEST = {
     "static/chunks/096q8vy3dhoz5.js"
   ],
   "/apotelesmata": [
-    "static/chunks/1a_29jnu07gl-.js"
+    "static/chunks/3q_vv8wr7ux6g.js"
   ],
   "/douleia": [
     "static/chunks/1ahz_0xqtmrqo.js"
@@ -30,7 +30,7 @@ self.__BUILD_MANIFEST = {
     "static/chunks/2vfr-zyw9-z5e.js"
   ],
   "/services": [
-    "static/chunks/1jlf519q7i8vs.js"
+    "static/chunks/38huxyzfjo5zh.js"
   ],
   "/shop": [
     "static/chunks/41sapy8lkkocn.js"
