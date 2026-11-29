@@ -371,7 +371,7 @@ def FQ(word, aid):
     return f'<a class="il" href="/syxnes-erotiseis/#{aid}">{word}</a>'
 
 
-def service_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys, faqs, service_type, related, footnote="", head=""):
+def service_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys, faqs, service_type, related, footnote="", head="", aka=None):
     faq_html, faq_ld = faq_block(faqs)
     facts_html = "".join(f"<li>{esc(f)}</li>" for f in facts)
     rel = "".join(f'<a href="{h}">{esc(t)}</a>' for t, h in related)
@@ -393,6 +393,8 @@ def service_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys
     service_ld = {"@context": "https://schema.org", "@type": "Service", "name": crumb, "serviceType": service_type,
                   "areaServed": {"@type": "City", "name": "Αθήνα"}, "provider": SALON_REF, "url": f"{SITE}{path}",
                   "offers": offers(keys)}
+    if aka:
+        service_ld["alternateName"] = aka
     page(path, title, desc, body, [service_ld, faq_ld, crumbs(crumb, path)], extra_head=head)
 
 
@@ -400,6 +402,47 @@ def service_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys
 FAQ_WHEN = ("Μπορώ να κλείσω Δευτέρα ή αργά το απόγευμα;",
             "Συνήθως ναι. Δουλεύουμε και Δευτέρα, και τα απογεύματα της Τετάρτης και του Σαββάτου ως αργά, όταν πολλά κομμωτήρια στην Αθήνα είναι κλειστά ή κλείνουν νωρίς. Τις ελεύθερες ώρες τις βλέπετε ζωντανά στην online κράτηση· το ισχύον ωράριο είναι πάντα στο Google.")
 COMMON_FACTS = ["Θησείο, ~5′ με τα πόδια από τον σταθμό", "Πληρωμή online ή στο κομμωτήριο", "Online κράτηση 24/7"]
+
+# ---------- Ονομασίες & τάσεις (trend names): μία πηγή για σελίδες, FAQ και schema ----------
+# (όνομα, εξήγηση EL, με ποια υπηρεσία EL, εξήγηση EN, με ποια υπηρεσία EN)
+TRENDS_LIGHT = [
+    ("Babylights", "πολύ λεπτές ανταύγειες για φυσικό, απαλό φως.", "Μερικές ή Ολόκληρες ανταύγειες",
+     "very fine highlights for soft, natural light.", "Partial or Full Highlights"),
+    ("Soft balayage", "απαλό, διακριτικό μπαλαγιάζ στα μήκη και γύρω από το πρόσωπο.", "Μερικό μπαλαγιάζ",
+     "a subtle balayage on the lengths and around the face.", "Partial Balayage"),
+    ("Full balayage", "φωτεινό μπαλαγιάζ σε όλο το κεφάλι.", "Ολόκληρο μπαλαγιάζ",
+     "a bright balayage all over.", "Full Balayage"),
+    ("Teasy lights", "ανταύγειες με τουπέ στη βάση της τούφας, ώστε η μετάβαση από τη ρίζα να είναι απαλή.", "ανταύγειες ή μπαλαγιάζ",
+     "highlights with the base of each section back-combed, for a soft grow-out from the root.", "Highlights or Balayage"),
+    ("AirTouch", "η τούφα «φυσιέται» με πιστολάκι πριν από το ξάνοιγμα, για πολύ απαλή μετάβαση.", "ανταύγειες ή μπαλαγιάζ",
+     "each section is blown with a hairdryer before lightening, for a very soft blend.", "Highlights or Balayage"),
+    ("Face frame · money piece", "φως μόνο γύρω από το πρόσωπο.", "Ανταύγειες γύρω από το πρόσωπο",
+     "brightness only around the face.", "Face-Framing Highlights"),
+]
+TRENDS_COLOUR = [
+    ("Buttery blonde · buttercream", "ζεστό, κρεμώδες ξανθό.", "ξάνοιγμα (ανταύγειες ή μπαλαγιάζ) και ρεφλέ σε χρυσό-μπεζ τόνο",
+     "a warm, creamy blonde.", "lightening (highlights or balayage) and a golden-beige gloss"),
+    ("Ashy · σταχτί", "ψυχρό ξανθό ή καστανό, χωρίς χαλκό.", "ρεφλέ σε σταχτί τόνο· σε σκούρα μαλλιά πρώτα ξάνοιγμα",
+     "a cool blonde or brown without brassiness.", "an ash gloss; dark hair needs lightening first"),
+    ("Bronde", "ανάμεσα σε καστανό και ξανθό.", "ανταύγειες ή μπαλαγιάζ με ρεφλέ",
+     "between brunette and blonde.", "highlights or balayage with a gloss"),
+    ("Cherry cola", "σκούρο κόκκινο με βυσσινί αντανάκλαση.", "βαφή σε όλο το μαλλί ή ρεφλέ· από μαύρο, αλλαγή χρώματος",
+     "a deep red-brown with cherry reflections.", "all-over colour or a gloss; from black, a colour change"),
+    ("Κόκκινο · χάλκινο · ginger · copper", "ζωντανά κόκκινα και χάλκινα.", "βαφή σε όλο το μαλλί ή ρεφλέ· από σκούρα βάση, αλλαγή χρώματος",
+     "vivid reds and coppers.", "all-over colour or a gloss; from a dark base, a colour change"),
+    ("Espresso · σοκολατί με λάμψη", "βαθύ, γυαλιστερό καστανό.", "βαφή σε όλο το μαλλί και ρεφλέ (gloss)",
+     "a deep, glossy brunette.", "all-over colour and a gloss"),
+]
+TREND_NAMES = [t[0] for t in TRENDS_LIGHT + TRENDS_COLOUR]
+
+
+def trend_html(rows, lang="el", head=None):
+    en = lang == "en"
+    items = "".join(f"<li><strong>{esc(n)}</strong>: {esc(e if en else d)} → {esc(ws if en else w)}</li>" for n, d, w, e, ws in rows)
+    note = ("Bring a photo of the result you want; we’ll tell you which service and how many appointments it takes."
+            if en else "Φέρτε μια φωτογραφία του αποτελέσματος που θέλετε· σας λέμε με ποια υπηρεσία και σε πόσα ραντεβού γίνεται.")
+    return f"<h2>{head}</h2><ul>{items}</ul><p>{note}</p>"
+
 
 # ---------- /kourema-athina/ ----------
 def _xo(opt):
@@ -491,7 +534,7 @@ ROOT_OPTS = dict((o, p) for o, _, p in MENU[ROOT][1])
 service_page(
     "/vafi-mallion-athina/", "Βαφή μαλλιών στην Αθήνα",
     f"Βαφή Μαλλιών Αθήνα – Θησείο | Ρίζα €{ROOT_OPTS['Κλασική']} | Alexandros Hair Salon",
-    f"Βαφή ρίζας & κάλυψη λευκών €{ROOT_OPTS['Κλασική']}, Μηνιαία ρίζα €{ROOT_OPTS['Μηνιαία ρίζα']}, χωρίς αμμωνία €{ROOT_OPTS['Χωρίς αμμωνία']} (INOA, Redken). Ρίζα & ρεφλέ από €{P('Βαφή ρίζας & ρεφλέ στα μήκη')}. Κομμωτήριο στο Θησείο, Αθήνα. Κράτηση online.",
+    f"Βαφή ρίζας & κάλυψη λευκών €{ROOT_OPTS['Κλασική']}, Μηνιαία ρίζα €{ROOT_OPTS['Μηνιαία ρίζα']}, χωρίς αμμωνία €{ROOT_OPTS['Χωρίς αμμωνία']} (INOA, Redken). Ρίζα & ρεφλέ από €{P('Βαφή ρίζας & ρεφλέ στα μήκη')}. Buttery blonde, ashy, cherry cola, χάλκινο. Θησείο, Αθήνα.",
     "Χρώμα · L’Oréal Professionnel & Redken",
     "Βαφή μαλλιών στην Αθήνα, <em>με L’Oréal &amp; Redken.</em>",
     "Κάλυψη λευκών στη ρίζα, βαφή χωρίς αμμωνία, ρεφλέ για λάμψη και τόνο. Μία τιμή για κάθε υπηρεσία, με συγκεκριμένη ποσότητα χρώματος, ώστε να ξέρετε από πριν τι πληρώνετε.",
@@ -501,6 +544,7 @@ service_page(
 <p><strong>Μηνιαία ρίζα (€{ROOT_OPTS['Μηνιαία ρίζα']}, χωρίς αμμωνία €{ROOT_OPTS['Χωρίς αμμωνία · μηνιαία ρίζα']})</strong>: όταν βάφετε ξανά τη ρίζα σε εμάς μέσα σε {MONTHLY_DAYS} ημέρες από την προηγούμενη βαφή. Κλείνεται με ένα τηλεφώνημα ή μήνυμα στο <a href="tel:{PHONE}">{PHONE_TXT}</a>. Στο ταμείο σας δίνουμε καρτελάκι με την ημερομηνία.</p>
 <h2>Ρίζα + ρεφλέ</h2>
 <p>Με το <strong>{FQ('ρεφλέ (gloss)', 'refle')}</strong> στα μήκη το χρώμα δένει από τη ρίζα ως τις άκρες και τα μαλλιά αποκτούν λάμψη. Είναι ξεχωριστή εφαρμογή στα μήκη, 30–45 ml για μαλλιά έως τους ώμους ή έως 60 ml κάτω από τους ώμους, όχι απλό τράβηγμα της βαφής της ρίζας. Για μεγάλη <a class="il" href="/diorthosi-xromatos-athina/">αλλαγή ή διόρθωση προηγούμενου χρώματος</a> ξεκινάμε με διάγνωση, ώστε να ξέρετε πλάνο και τιμή πριν από οτιδήποτε.</p>
+{trend_html(TRENDS_COLOUR, "el", "Χρώματα που ζητούνται τώρα: buttery blonde, ashy, cherry cola, χάλκινο")}
 {BEFORE_AFTER}""",
     [ROOT, "Βαφή ρίζας & ρεφλέ στα μήκη", "Ρεφλέ", "Βαφή σε όλο το μαλλί", "Ξάνοιγμα ρίζας & ρεφλέ", "+ Επιπλέον χρώμα", "Διόρθωση χρώματος"],
     [("Πόσο κοστίζει η βαφή ρίζας;", f"€{ROOT_OPTS['Κλασική']}, ή €{ROOT_OPTS['Χωρίς αμμωνία']} χωρίς αμμωνία, με λούσιμο και στέγνωμα. Όταν βάφετε ξανά τη ρίζα σε εμάς μέσα σε {MONTHLY_DAYS} ημέρες, η Μηνιαία ρίζα είναι €{ROOT_OPTS['Μηνιαία ρίζα']} (χωρίς αμμωνία €{ROOT_OPTS['Χωρίς αμμωνία · μηνιαία ρίζα']})."),
@@ -511,6 +555,7 @@ service_page(
     "Βαφή μαλλιών",
     [("Διόρθωση χρώματος", "/diorthosi-xromatos-athina/"), ("Balayage στην Αθήνα", "/balayage-athina/"), ("Όλες οι τιμές", "/services")],
     footnote=SKIN_NOTE + f'<p class="footnote" style="font-size:.82em;opacity:.75">Κάθε βαφή περιλαμβάνει συγκεκριμένη ποσότητα χρώματος (στη βαφή ρίζας έως 45 g). Αν χρειαστεί περισσότερο, το «+ Επιπλέον χρώμα» (€{P("+ Επιπλέον χρώμα")} ανά 30 g, Redken {OP("+ Επιπλέον χρώμα","Redken · ανά 30 g ή 30 ml")}) το συμφωνούμε πριν την εφαρμογή.</p>',
+    aka=["Hair colour", "Root colour", "Buttery blonde", "Ashy blonde", "Cherry cola hair", "Copper hair", "Bronde", "Gloss"]
 )
 
 # ---------- /balayage-athina/ ----------
@@ -518,7 +563,7 @@ FACE = dict((o, p) for o, _, p in MENU["Ανταύγειες γύρω από τ�
 service_page(
     "/balayage-athina/", "Balayage στην Αθήνα",
     f"Μπαλαγιάζ (Balayage) Αθήνα – Θησείο | από €{P('Ανταύγειες γύρω από το πρόσωπο')} | Alexandros Hair Salon",
-    f"Μπαλαγιάζ (balayage) & ανταύγειες στο Θησείο, Αθήνα: πρόσωπο από €{P('Ανταύγειες γύρω από το πρόσωπο')}, μερικές €{P('Μερικές ανταύγειες')}, μπαλαγιάζ €{P('Μερικό μπαλαγιάζ')}. Και χωρίς ντεκαπάζ.",
+    f"Μπαλαγιάζ (balayage) & ανταύγειες στο Θησείο, Αθήνα: soft & full balayage, babylights, airtouch, teasy lights. Πρόσωπο από €{P('Ανταύγειες γύρω από το πρόσωπο')}, μερικές €{P('Μερικές ανταύγειες')}, μπαλαγιάζ €{P('Μερικό μπαλαγιάζ')}.",
     "Ανταύγειες & Balayage · Θησείο",
     "Balayage στην Αθήνα, <em>φυσικό και φωτεινό.</em>",
     "Ανταύγειες και μπαλαγιάζ (balayage) για απαλό, φυσικό φως που μεγαλώνει όμορφα. Από διακριτικό φως γύρω από το πρόσωπο έως μπαλαγιάζ, πάντα με ρεφλέ.",
@@ -526,7 +571,8 @@ service_page(
     f"""<h2>Ποιο να διαλέξω;</h2>
 <p><strong>Γύρω από το πρόσωπο</strong>: λεπτές ανταύγειες που φωτίζουν το πρόσωπο, ιδανικές για πρώτη φορά. <strong>Μερικές</strong>: στο πάνω μέρος και γύρω από το πρόσωπο. <strong>Ολόκληρες</strong>: σε όλο το κεφάλι. <strong>Μερικό μπαλαγιάζ (balayage)</strong>: απαλό φως ζωγραφισμένο με το χέρι, ελεύθερα ή σε αλουμινόχαρτα (foilayage), για μεσαία και μακριά μαλλιά.</p>
 <p><strong>No Bleach French Highlights, χωρίς {FQ('ντεκαπάζ', 'ntekapaz')}</strong>: με την κρέμα ξανοίγματος L’Oréal Professionnel Blond Studio No Bleach™, πιο ήπια για την τρίχα, έως 4 τόνους (σε βαμμένα μαλλιά έως 2,5). Γύρω από το πρόσωπο €{FACE['No Bleach French Highlights · Face Frame']}, με ντεκαπάζ €{FACE['Με ντεκαπάζ']}.</p>
-<p>Οι τιμές είναι για μαλλιά έως τους ώμους· για πιο μακριά υπάρχει το «+ Μακριά μαλλιά» (€{P('+ Μακριά μαλλιά (ανταύγειες / μπαλαγιάζ)')}). Για έντονη αλλαγή, πλατινέ ή <a class="il" href="/diorthosi-xromatos-athina/">διόρθωση παλιού χρώματος</a> κλείστε πρώτα <strong>διάγνωση χρώματος</strong>, ώστε να συμφωνήσουμε ρεαλιστικό πλάνο και συγκεκριμένη τιμή.</p>""",
+<p>Οι τιμές είναι για μαλλιά έως τους ώμους· για πιο μακριά υπάρχει το «+ Μακριά μαλλιά» (€{P('+ Μακριά μαλλιά (ανταύγειες / μπαλαγιάζ)')}). Για έντονη αλλαγή, πλατινέ ή <a class="il" href="/diorthosi-xromatos-athina/">διόρθωση παλιού χρώματος</a> κλείστε πρώτα <strong>διάγνωση χρώματος</strong>, ώστε να συμφωνήσουμε ρεαλιστικό πλάνο και συγκεκριμένη τιμή.</p>
+{trend_html(TRENDS_LIGHT + TRENDS_COLOUR[:3], "el", "Ονομασίες που ίσως έχετε δει: babylights, soft &amp; full balayage, teasy lights, AirTouch")}""",
     ["Ανταύγειες γύρω από το πρόσωπο", "Μερικές ανταύγειες", "Ολόκληρες ανταύγειες", "Μερικό μπαλαγιάζ", "Ολόκληρο μπαλαγιάζ", "+ Μακριά μαλλιά (ανταύγειες / μπαλαγιάζ)", "+ Προστασία τρίχας στο ξάνοιγμα", "Διόρθωση χρώματος"],
     [("Τι είναι το μπαλαγιάζ (balayage);", "Τεχνική ανταυγειών όπου το ξάνοιγμα απλώνεται με το χέρι πάνω στα μαλλιά, ελεύθερα ή σε αλουμινόχαρτα (foilayage). Το αποτέλεσμα είναι απαλό και φυσικό, χωρίς έντονες γραμμές, και ολοκληρώνεται με ρεφλέ για τον τόνο που θέλετε."),
      ("Σε ποια μαλλιά ταιριάζει το μπαλαγιάζ;", "Σε μεσαία και μακριά μαλλιά. Αν θέλετε κάτι πιο διακριτικό ή είναι η πρώτη σας φορά, υπάρχουν οι ανταύγειες γύρω από το πρόσωπο. Την πρώτη φορά προηγείται συμβουλευτική, για να δούμε τι γίνεται στα δικά σας μαλλιά."),
@@ -540,6 +586,7 @@ service_page(
     "Balayage και ανταύγειες",
     [("Βαφή μαλλιών στην Αθήνα", "/vafi-mallion-athina/"), ("Κούρεμα στην Αθήνα", "/kourema-athina/"), ("Όλες οι τιμές", "/services")],
     footnote=SKIN_NOTE,
+    aka=["Balayage", "Soft balayage", "Full balayage", "Babylights", "Highlights", "Teasy lights", "AirTouch", "Face-framing highlights", "Buttery blonde"],
 )
 
 # ---------- /diorthosi-xromatos-athina/ (αγγλικά: /hair-colour-correction-athens/) ----------
@@ -553,7 +600,7 @@ DIAG = dict((o, p) for o, _, p in MENU["Διόρθωση χρώματος"][1])[
 service_page(
     CC_EL, "Διόρθωση & αλλαγή χρώματος στην Αθήνα",
     "Διόρθωση & Αλλαγή Χρώματος Αθήνα – Θησείο | Alexandros Hair Salon",
-    f"Διόρθωση (color correction) και αλλαγή χρώματος στο Θησείο: από ανομοιόμορφη βαφή ή μαύρο σε καθαρό χρώμα. Strand test €{DIAG}, που αφαιρείται από την τιμή.",
+    f"Διόρθωση (color correction) και αλλαγή χρώματος στο Θησείο: από ανομοιόμορφη βαφή ή μαύρο σε cherry cola, χάλκινο ή ξανθό. Strand test €{DIAG}, που αφαιρείται από την τιμή.",
     "Color correction · Θησείο",
     "Διόρθωση &amp; αλλαγή χρώματος, <em>με πλάνο πριν από κάθε βήμα.</em>",
     "Διόρθωση, όταν το χρώμα βγήκε σκούρο, ανομοιόμορφο, πορτοκαλί ή κίτρινο. Αλλαγή, όταν θέλετε κάτι εντελώς διαφορετικό, π.χ. από μαύρο σε χάλκινο ή κόκκινο. Και στις δύο ξεκινάμε με διάγνωση και strand test, ώστε να ξέρετε από πριν το πλάνο, τον χρόνο και την τιμή.",
@@ -638,6 +685,7 @@ en_body = f"""
 <p>A haircut is a shape around the face. We start with a short talk about your face, your hair and how you style it, then cut and finish it the way you choose: a natural dry, a brushed blow-dry, or a full blow-out, bouncy or sleek, that usually lasts 2–4 days. We cut classic and current shapes, including butterfly cuts, wolf cuts, mullets, layers, pixie, bob and curtain bangs.</p>
 <p>We also cut and style hair with extensions, so your natural hair blends with the extensions and the shape shows. We don’t fit extensions; we cut and style the ones you wear. Haircut &amp; Styling with Extensions is €{_xo('Ίσια & στεγνά μαλλιά')} if you arrive with hair straight and dry (1 h 30′, no wash), or €{_xo('Με λούσιμο & ίσιωμα')} with wash, straightening, cut and styling (2 h). It is booked only by call or message to the salon. More: <a href="/haircut-hair-extensions-athens/">haircuts for hair with extensions in Athens</a>.</p>
 <p>For colour we use L’Oréal Professionnel and Redken, including ammonia-free options and bleach-free lightening with L’Oréal Blond Studio No Bleach™. Every price includes a set amount of product; anything extra is agreed before we start.</p>
+{trend_html(TRENDS_LIGHT + TRENDS_COLOUR, "en", "Trend names you may ask for: babylights, balayage, AirTouch, buttery blonde, cherry cola")}
 </section>
 <section class="block"><h2>Questions</h2>{_items}</section>
 <section class="block"><h2>See also</h2><p class="links"><a href="/services">Prices</a><a href="/hair-model-athens/">Free haircut as a hair model</a><a href="/kratisi/">Book online</a></p></section>
@@ -646,9 +694,10 @@ en_faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity":
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in EN_FAQ]}
 en_service_ld = {"@context": "https://schema.org", "@type": "Service", "name": "Hair salon in Athens", "serviceType": "Hair salon",
                  "areaServed": {"@type": "City", "name": "Athens"}, "provider": SALON_REF, "url": f"{SITE}/hair-salon-athens/",
-                 "availableLanguage": ["English", "Greek"], "offers": offers_en(EN_KEYS)}
+                 "availableLanguage": ["English", "Greek"], "offers": offers_en(EN_KEYS),
+                 "alternateName": ["Hair salon Thiseio", "Haircut Athens", "Blowout Athens", "Balayage Athens", "Highlights Athens", "Colour correction Athens"] + TREND_NAMES}
 page("/hair-salon-athens/", f"Hair Salon in Athens, Thiseio | from €{P('Κούρεμα χωρίς στέγνωμα')} | Alexandros Hair Salon",
-     f"Hair salon in central Athens near the Acropolis: haircut from €{P('Κούρεμα χωρίς στέγνωμα')}, colour, balayage. Free slots on Mondays and late afternoons. English spoken.",
+     f"Hair salon in central Athens near the Acropolis: haircut from €{P('Κούρεμα χωρίς στέγνωμα')}, blowout, colour, balayage, babylights, colour correction. Open Mondays. English spoken.",
      en_body, [en_service_ld, en_faq_ld, crumbs("Hair salon in Athens", "/hair-salon-athens/")], lang="en", bilingual=True)
 
 # ---------- /kratisi/ : official Treatwell Connect widget (no marketplace commission) ----------
@@ -797,7 +846,7 @@ def alt_head(el_path, en_path):
             f'<link rel="alternate" hreflang="x-default" href="{SITE}{en_path}">')
 
 
-def b2b_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys, faqs, related, lang, service_type, head="", share="", book=True):
+def b2b_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys, faqs, related, lang, service_type, head="", share="", book=True, aka=None):
     en = lang == "en"
     cards = "".join((svc_html_en if en else svc_html)(k) for k in keys)
     items = "".join(f"<details><summary>{esc(q)}</summary><p>{linkify(esc(a))}</p></details>" for q, a in faqs)
@@ -823,6 +872,8 @@ def b2b_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys, fa
           "areaServed": {"@type": "City", "name": "Athens" if en else "Αθήνα"}, "provider": SALON_REF, "url": f"{SITE}{path}"}
     if keys:
         ld["offers"] = offers_en(keys) if en else offers(keys)
+    if aka:
+        ld["alternateName"] = aka
     page(path, title, desc, body, [ld, faq_ld, crumbs(crumb, path)], extra_head=head, lang=lang, bilingual=en)
 
 
@@ -1045,7 +1096,7 @@ page("/kratisi/", "Κράτηση ραντεβού online | Alexandros Hair Salo
 b2b_page(
     CC_EN, "Hair colour correction in Athens",
     "Hair Colour Correction in Athens – Thiseio | Alexandros Hair Salon",
-    f"Hair colour correction and colour change in Thiseio, central Athens: from patchy colour or black to a clean result. Strand test €{DIAG}, deducted from the price.",
+    f"Hair colour correction and colour change in Thiseio, central Athens: from patchy colour or black to cherry cola, copper or blonde. Strand test €{DIAG}, deducted from the price.",
     "Colour correction · Thiseio, central Athens",
     "Hair colour correction in Athens, <em>with a plan before every step.</em>",
     "Correction, when colour came out too dark, patchy, orange or yellow. Change, when you want something completely different, such as black to copper or red. Both start with an assessment and a strand test, so you know the plan, the time and the price in advance. We speak English.",
@@ -1140,6 +1191,11 @@ def book_links(books, lang):
 # (ερώτηση, απάντηση, ερώτηση EN, απάντηση EN, υπηρεσίες για κράτηση)
 FAQ_GROUPS = [
  ("Χρώμα", "Colour", [
+  ("Κάνετε babylights, balayage, AirTouch, teasy lights, buttery blonde ή cherry cola;",
+   "Ναι. Είναι ονομασίες τεχνικών και αποχρώσεων: babylights, soft και full balayage, teasy lights και AirTouch γίνονται με τις ανταύγειες ή το μπαλαγιάζ, ενώ buttery blonde, ashy, bronde, cherry cola, χάλκινο και ginger είναι ο τόνος που δίνουμε με τη βαφή ή το ρεφλέ στο τέλος. Από μαύρο ή σκούρο, cherry cola και χάλκινο είναι αλλαγή χρώματος. Φέρτε μια φωτογραφία του αποτελέσματος που θέλετε· σας λέμε με ποια υπηρεσία και σε πόσα ραντεβού γίνεται. Περισσότερα: alexandroshairsalon.gr/balayage-athina",
+   "Do you do babylights, balayage, AirTouch, teasy lights, buttery blonde or cherry cola?",
+   "Yes. These are names of techniques and shades: babylights, soft and full balayage, teasy lights and AirTouch are done with highlights or balayage, while buttery blonde, ashy, bronde, cherry cola, copper and ginger are the tone we give with colour or a gloss at the end. From black or dark hair, cherry cola and copper are a colour change. Bring a photo of the result you want; we’ll tell you which service and how many appointments it takes. More: alexandroshairsalon.gr/hair-salon-athens",
+   [("Μερικές ανταύγειες", None), ("Μερικό μπαλαγιάζ", None), ("Βαφή σε όλο το μαλλί", None)], "trends"),
   ("Θέλω να καλύψω τα λευκά στη ρίζα. Τι μου ταιριάζει;",
    f"Η Βαφή ρίζας ({O('Βαφή ρίζας','Κλασική')}), με Farcom Expertia ή Majirel της L’Oréal, που καλύπτουν πλήρως τα λευκά. Αν βάφετε ξανά τη ρίζα μέσα σε {MONTHLY_DAYS} ημέρες, η Μηνιαία ρίζα ({O('Βαφή ρίζας','Μηνιαία ρίζα')}), με τηλεφώνημα ή μήνυμα.",
    "I want to cover grey at the roots. What suits me?",
