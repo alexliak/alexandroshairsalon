@@ -272,7 +272,7 @@ def share_html(path, campaign, title, text, label, lang="el"):
 EN_SISTER = {"/kourema-athina/": "/hair-salon-athens/", "/vafi-mallion-athina/": "/hair-salon-athens/",
              "/balayage-athina/": "/hair-salon-athens/", "/synergasies/": "/partners/",
              "/xtenisma-fotografisi-athina/": "/hair-stylist-photoshoot-athens/",
-             "/dorean-kourema-athina/": "/hair-model-athens/", "/diorthosi-xromatos-athina/": "/hair-colour-correction-athens/", "/montelo-vafi-balayage-athina/": "/hair-model-athens/"}
+             "/dorean-kourema-athina/": "/hair-model-athens/", "/diorthosi-xromatos-athina/": "/hair-colour-correction-athens/", "/montelo-vafi-balayage-athina/": "/hair-model-athens/", "/kourema-extensions-athina/": "/haircut-hair-extensions-athens/"}
 
 
 def page(path, title, desc, body, ld, extra_head="", mbar=True, bilingual=False, lang="el", image=None):
@@ -323,7 +323,7 @@ def page(path, title, desc, body, ld, extra_head="", mbar=True, bilingual=False,
 <footer class="bottom"><div class="wrap">
   <p><strong>Alexandros Hair Salon</strong> · {ADDRESS} · <a href="tel:{PHONE}">{PHONE_TXT}</a> · <a href="mailto:info@alexandroshairsalon.gr">info@alexandroshairsalon.gr</a> · <a href="tel:+306981319000" data-en="Call mobile">Κλήση κινητού</a> · <a href="https://wa.me/306981319000" target="_blank" rel="noopener">WhatsApp</a> · <a href="viber://chat?number=%2B306981319000">Viber</a> · <a href="{GOOGLE}" data-maps target="_blank" rel="noopener" data-en="Hours on Google">Ωράριο στο Google</a> · <a href="{DIRECTIONS}" data-maps target="_blank" rel="noopener" data-en="Directions">Οδηγίες</a></p>
   <p class="tsw" role="radiogroup" aria-label="Εμφάνιση"><span data-en="Theme">Εμφάνιση</span><button type="button" role="radio" data-mode="auto" title="Όπως η συσκευή σας" data-en="Auto">Αυτόματο</button><button type="button" role="radio" data-mode="light" data-en="Light">Ανοιχτό</button><button type="button" role="radio" data-mode="dark" data-en="Dark">Σκούρο</button></p>
-  <p class="links"><a href="/" data-en="Home">Αρχική</a><a href="/services" data-en="All prices">Όλες οι τιμές</a><a href="/kourema-athina/">Κούρεμα στην Αθήνα</a><a href="/vafi-mallion-athina/">Βαφή μαλλιών στην Αθήνα</a><a href="/balayage-athina/">Balayage στην Αθήνα</a><a href="/diorthosi-xromatos-athina/" data-en="Colour correction">Διόρθωση &amp; αλλαγή χρώματος</a><a href="/dorean-kourema-athina/">Δωρεάν κούρεμα (μοντέλο)</a><a href="/fotografies" data-en="Photos">Φωτογραφίες</a><a href="/kratisi/" data-en="Book online">Κράτηση online</a><a href="/hair-salon-athens/" hreflang="en">Hair salon in Athens (English)</a><a href="/xtenisma-fotografisi-athina/">Χτένισμα για φωτογράφιση</a><a href="/synergasies/">Συνεργασίες</a><a href="/syxnes-erotiseis/" data-en="FAQ">Συχνές ερωτήσεις</a><a href="/dorokarta/" data-en="Gift card">Δωροκάρτα</a><a href="/gnomi/" data-en="Your feedback">Η γνώμη σας</a><a href="/shop">Shop</a></p>
+  <p class="links"><a href="/" data-en="Home">Αρχική</a><a href="/services" data-en="All prices">Όλες οι τιμές</a><a href="/kourema-athina/">Κούρεμα στην Αθήνα</a><a href="/kourema-extensions-athina/">Κούρεμα σε extensions</a><a href="/vafi-mallion-athina/">Βαφή μαλλιών στην Αθήνα</a><a href="/balayage-athina/">Balayage στην Αθήνα</a><a href="/diorthosi-xromatos-athina/" data-en="Colour correction">Διόρθωση &amp; αλλαγή χρώματος</a><a href="/dorean-kourema-athina/">Δωρεάν κούρεμα (μοντέλο)</a><a href="/fotografies" data-en="Photos">Φωτογραφίες</a><a href="/kratisi/" data-en="Book online">Κράτηση online</a><a href="/hair-salon-athens/" hreflang="en">Hair salon in Athens (English)</a><a href="/xtenisma-fotografisi-athina/">Χτένισμα για φωτογράφιση</a><a href="/synergasies/">Συνεργασίες</a><a href="/syxnes-erotiseis/" data-en="FAQ">Συχνές ερωτήσεις</a><a href="/dorokarta/" data-en="Gift card">Δωροκάρτα</a><a href="/gnomi/" data-en="Your feedback">Η γνώμη σας</a><a href="/shop">Shop</a></p>
 </div></footer>
 {'<div class="mbar"><span class="mb2"><small data-en="Book online">Online κράτηση</small><b data-en="in 1 minute">σε 1 λεπτό</b></span><a class="btn gold" href="/kratisi/" data-en="Book now">Κράτηση ραντεβού</a></div>' if mbar else ''}
 <button type="button" class="totop" aria-label="Επιστροφή στην κορυφή" title="Επιστροφή στην κορυφή" tabindex="-1">{ICONS['FaArrowUp']}</button>
@@ -419,7 +419,7 @@ service_page(
 <p>Ξεκινάμε με λίγη κουβέντα: τι σας ενοχλεί σήμερα, πώς χτενίζεστε στο σπίτι και πόσο συχνά θέλετε να έρχεστε. Μετά προτείνουμε γραμμή και μήκος που θα στέκονται σωστά και όταν τα φορμάρετε μόνη σας.</p>
 <p>Κάνουμε κλασικά και σύγχρονα κουρέματα: butterfly cut, wolf cut, mullet, pixie, bob και lob, curtain bangs, φιλάρισμα για όγκο ή ελάφρυνση, καθαρό φρεσκάρισμα άκρων.</p>
 <h2>Κούρεμα σε μαλλιά με extensions</h2>
-<p>Κουρεύουμε και μαλλιά με extensions, π.χ. butterfly cut, wolf cut ή layers. Το κούρεμα δένει το φυσικό σας μαλλί με τα extensions, ώστε να μη φαίνεται πού τελειώνει το ένα και πού αρχίζει το άλλο, και ολοκληρώνεται με styling που δείχνει το σχήμα. Δεν τοποθετούμε και δεν αφαιρούμε {FQ('extensions', 'extensions')}· κουρεύουμε και χτενίζουμε αυτά που ήδη φοράτε.</p>
+<p>Κουρεύουμε και μαλλιά με extensions, π.χ. butterfly cut, wolf cut ή layers. Το κούρεμα δένει το φυσικό σας μαλλί με τα extensions, ώστε να μη φαίνεται πού τελειώνει το ένα και πού αρχίζει το άλλο, και ολοκληρώνεται με styling που δείχνει το σχήμα. Δεν τοποθετούμε και δεν αφαιρούμε {FQ('extensions', 'extensions')}· κουρεύουμε και χτενίζουμε αυτά που ήδη φοράτε. Όλα για το <a href="/kourema-extensions-athina/">κούρεμα σε extensions</a>.</p>
 <p>Υπάρχουν δύο επιλογές. <strong>Ίσια &amp; στεγνά μαλλιά</strong> (€{_xo('Ίσια & στεγνά μαλλιά')}, 1 ώρα 30′): έρχεστε με τα μαλλιά ίσια και στεγνά, χωρίς λούσιμο, και κάνουμε κούρεμα και styling. <strong>Με λούσιμο &amp; ίσιωμα</strong> (€{_xo('Με λούσιμο & ίσιωμα')}, 2 ώρες): λούσιμο, ίσιωμα, κούρεμα και styling στο ίσιο. Κλείνεται μόνο με τηλεφώνημα ή μήνυμα στο κομμωτήριο.</p>
 <h2>Πώς θέλετε να φύγετε;</h2>
 <p>Μία τιμή για κάθε μήκος· διαλέγετε μόνο το τέλος. <strong>Χωρίς στέγνωμα</strong>: τα μαλλιά στεγνώνουν φυσικά, ιδανικό για σγουρά. <strong>Στέγνωμα</strong>: με τα χέρια, με πιστολάκι ή φυσούνα, για φυσικό αποτέλεσμα. <strong>Φορμάρισμα</strong>: πιστολάκι και βούρτσα για όγκο και φόρμα. <strong>Χτένισμα</strong>: πλήρες, ίσιο και λείο ή με όγκο και κίνηση, που κρατά συνήθως 2–4 ημέρες.</p>""",
@@ -636,7 +636,7 @@ en_body = f"""
 <section class="block prose">
 <h2>What to expect</h2>
 <p>A haircut is a shape around the face. We start with a short talk about your face, your hair and how you style it, then cut and finish it the way you choose: a natural dry, a brushed blow-dry, or a full blow-out, bouncy or sleek, that usually lasts 2–4 days. We cut classic and current shapes, including butterfly cuts, wolf cuts, mullets, layers, pixie, bob and curtain bangs.</p>
-<p>We also cut and style hair with extensions, so your natural hair blends with the extensions and the shape shows. We don’t fit or remove extensions; we cut and style the ones you wear. Haircut &amp; Styling with Extensions is €{_xo('Ίσια & στεγνά μαλλιά')} if you arrive with hair straight and dry (1 h 30′, no wash), or €{_xo('Με λούσιμο & ίσιωμα')} with wash, straightening, cut and styling (2 h). It is booked only by call or message to the salon.</p>
+<p>We also cut and style hair with extensions, so your natural hair blends with the extensions and the shape shows. We don’t fit or remove extensions; we cut and style the ones you wear. Haircut &amp; Styling with Extensions is €{_xo('Ίσια & στεγνά μαλλιά')} if you arrive with hair straight and dry (1 h 30′, no wash), or €{_xo('Με λούσιμο & ίσιωμα')} with wash, straightening, cut and styling (2 h). It is booked only by call or message to the salon. More: <a href="/haircut-hair-extensions-athens/">haircuts for hair with extensions in Athens</a>.</p>
 <p>For colour we use L’Oréal Professionnel and Redken, including ammonia-free options and bleach-free lightening with L’Oréal Blond Studio No Bleach™. Every price includes a set amount of product; anything extra is agreed before we start.</p>
 </section>
 <section class="block"><h2>Questions</h2>{_items}</section>
@@ -797,7 +797,7 @@ def alt_head(el_path, en_path):
             f'<link rel="alternate" hreflang="x-default" href="{SITE}{en_path}">')
 
 
-def b2b_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys, faqs, related, lang, service_type, head="", share=""):
+def b2b_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys, faqs, related, lang, service_type, head="", share="", book=True):
     en = lang == "en"
     cards = "".join((svc_html_en if en else svc_html)(k) for k in keys)
     items = "".join(f"<details><summary>{esc(q)}</summary><p>{linkify(esc(a))}</p></details>" for q, a in faqs)
@@ -814,7 +814,7 @@ def b2b_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys, fa
   <div class="cta"><a class="btn gold" href="{WA}" target="_blank" rel="noopener">{t("Μήνυμα στο WhatsApp", "Message us on WhatsApp")}</a><a class="btn ghost" href="tel:+306981319000">{t("Κλήση 698 131 9000", "Call +30 698 131 9000")}</a>{share}</div>
   <ul class="facts">{facts_html}</ul>
 </section>
-{"<section class='block'><h2>" + t("Τιμές &amp; χρόνοι", "Prices &amp; times") + "</h2>" + cards + "<p class='cta' style='margin-top:20px'><a class='btn gold' href='/kratisi/'>" + t("Κράτηση online", "Book online") + "</a></p></section>" if keys else ""}
+{"<section class='block'><h2>" + t("Τιμές &amp; χρόνοι", "Prices &amp; times") + "</h2>" + cards + ("<p class='cta' style='margin-top:20px'><a class='btn gold' href='/kratisi/'>" + t("Κράτηση online", "Book online") + "</a></p>" if book else "") + "</section>" if keys else ""}
 <section class="block prose">{prose}</section>
 <section class="block"><h2>{t("Συχνές ερωτήσεις", "Questions")}</h2>{items}</section>
 <section class="block"><h2>{t("Δείτε επίσης", "See also")}</h2><p class="links">{rel}</p></section>
@@ -824,6 +824,66 @@ def b2b_page(path, crumb, title, desc, eyebrow, h1, lead, facts, prose, keys, fa
     if keys:
         ld["offers"] = offers_en(keys) if en else offers(keys)
     page(path, title, desc, body, [ld, faq_ld, crumbs(crumb, path)], extra_head=head, lang=lang, bilingual=en)
+
+
+# ---------- Κούρεμα σε extensions: /kourema-extensions-athina/ (EL) και /haircut-hair-extensions-athens/ (EN) ----------
+XE_EL, XE_EN = "/kourema-extensions-athina/", "/haircut-hair-extensions-athens/"
+XD, XW = _xo("Ίσια & στεγνά μαλλιά"), _xo("Με λούσιμο & ίσιωμα")
+
+b2b_page(
+    XE_EL, "Κούρεμα σε extensions στην Αθήνα",
+    f"Κούρεμα σε Extensions Αθήνα · Butterfly & Wolf Cut | Alexandros Hair Salon",
+    f"Κούρεμα και styling σε μαλλιά με extensions στο Θησείο: butterfly cut, wolf cut, layers και mullet που δένουν το φυσικό μαλλί με τα extensions. Από €{XD}, 1 ώρα 30′.",
+    "Κούρεμα σε extensions · Θησείο, Αθήνα",
+    "Κούρεμα σε extensions, <em>χωρίς να φαίνεται πού τελειώνει το φυσικό μαλλί.</em>",
+    "Τα extensions θέλουν κούρεμα που τα δένει με το δικό σας μαλλί: σκάλες στα σωστά σημεία, άκρες που δεν δείχνουν «σκαλοπάτι» και styling που δείχνει το σχήμα. Κουρεύουμε και χτενίζουμε τα extensions που ήδη φοράτε.",
+    [f"Από €{XD} · 1 ώρα 30′", "Butterfly, wolf cut, layers, mullet", "Με ραντεβού, τηλεφωνικά ή με μήνυμα", "5′ από τον σταθμό Θησείο"],
+    f"""<h2>Τι κάνουμε</h2>
+<p>Σχεδιάζουμε το κούρεμα πάνω στο πρόσωπο και στον όγκο που δίνουν τα extensions: butterfly cut, wolf cut, layers, mullet ή καθαρές γραμμές. Κόβουμε έτσι ώστε το φυσικό μαλλί και τα extensions να γίνονται ένα σχήμα, και τελειώνουμε με styling. Δεν τοποθετούμε και δεν αφαιρούμε extensions.</p>
+<h2>Δύο επιλογές</h2>
+<p><strong>Ίσια &amp; στεγνά μαλλιά (€{XD}, 1 ώρα 30′)</strong>: έρχεστε με τα μαλλιά ίσια και στεγνά, χωρίς λούσιμο, και κάνουμε κούρεμα και styling.</p>
+<p><strong>Με λούσιμο &amp; ίσιωμα (€{XW}, 2 ώρες)</strong>: λούσιμο, ίσιωμα, κούρεμα και styling στο ίσιο.</p>
+<p>Κλείνεται μόνο με τηλεφώνημα στο 210 346 5554 ή μήνυμα στο 698 131 9000 (WhatsApp, Viber), ώστε να κρατήσουμε τον σωστό χρόνο.</p>
+<h2>Ποιος κάνει τη δουλειά</h2>
+<p>{esc(EXPERIENCE_EL)}</p>""",
+    ["Κούρεμα & styling σε extensions"],
+    [("Κουρεύετε μαλλιά με extensions;", f"Ναι. Κουρεύουμε και χτενίζουμε τα extensions που ήδη φοράτε, π.χ. butterfly cut, wolf cut ή layers, ώστε το φυσικό μαλλί να δένει με τα extensions. Δεν τοποθετούμε και δεν αφαιρούμε extensions."),
+     ("Πόσο κοστίζει;", f"€{XD} αν έρθετε με ίσια και στεγνά μαλλιά (1 ώρα 30′, χωρίς λούσιμο). €{XW} με λούσιμο, ίσιωμα, κούρεμα και styling (2 ώρες)."),
+     ("Πώς πρέπει να έρθω;", "Για την επιλογή χωρίς λούσιμο, με τα μαλλιά ίσια και στεγνά. Αν δεν γίνεται, κλείστε την επιλογή με λούσιμο και ίσιωμα."),
+     ("Πώς κλείνω ραντεβού;", "Με τηλεφώνημα στο 210 346 5554 ή μήνυμα στο 698 131 9000 (WhatsApp, Viber). Δεν κλείνεται online."),
+     ("Πού είστε;", "Ερυσίχθονος 3-5, Θησείο, περίπου 5 λεπτά με τα πόδια από τον σταθμό Θησείο.")],
+    [("English version", XE_EN), ("Κούρεμα στην Αθήνα", "/kourema-athina/"), ("Όλες οι τιμές", "/services"), ("Συχνές ερωτήσεις", "/syxnes-erotiseis/#extensions")],
+    "el", "Κούρεμα σε μαλλιά με extensions",
+    head=alt_head(XE_EL, XE_EN), book=False,
+)
+
+b2b_page(
+    XE_EN, "Haircuts for hair extensions in Athens",
+    f"Haircut for Hair Extensions, Athens · Butterfly & Wolf Cut | Alexandros Hair Salon",
+    f"Haircuts and styling for hair with extensions in Thiseio, Athens: butterfly cuts, wolf cuts, layers and mullets that blend your natural hair with the extensions. From €{XD}, 1 h 30′.",
+    "Haircuts for extensions · Thiseio, Athens",
+    "Haircuts for extensions, <em>so you can’t tell where your own hair ends.</em>",
+    "Extensions need a cut that blends them with your own hair: layers in the right places, ends without a step, and styling that shows the shape. We cut and style the extensions you already wear.",
+    [f"From €{XD} · 1 h 30′", "Butterfly, wolf cut, layers, mullet", "By appointment, call or message", "5′ walk from Thiseio metro"],
+    f"""<h2>What we do</h2>
+<p>We design the cut around your face and the volume your extensions add: a butterfly cut, wolf cut, layers, a mullet or clean lines. We cut so your natural hair and the extensions become one shape, then finish with styling. We don’t fit or remove extensions.</p>
+<h2>Two options</h2>
+<p><strong>Straight, dry hair (€{XD}, 1 h 30′)</strong>: please arrive with your hair straight and dry; no wash. Cut and styling.</p>
+<p><strong>With wash &amp; straightening (€{XW}, 2 h)</strong>: wash, straightening, cut and styling on straight hair.</p>
+<p>Booked only by call on +30 210 346 5554 or message on +30 698 131 9000 (WhatsApp, Viber), so we reserve the right time.</p>
+<h2>Who does the work</h2>
+<p>{esc(EXPERIENCE_EN)}</p>""",
+    ["Κούρεμα & styling σε extensions"],
+    [("Do you cut hair with extensions?", "Yes. We cut and style the extensions you already wear, such as butterfly cuts, wolf cuts or layers, blending your natural hair with the extensions. We don’t fit or remove extensions."),
+     ("How much does it cost?", f"€{XD} if you arrive with hair straight and dry (1 h 30′, no wash). €{XW} with wash, straightening, cut and styling (2 h)."),
+     ("How should I arrive?", "For the no-wash option, with your hair straight and dry. If that isn’t possible, book the option with wash and straightening."),
+     ("How do I book?", "Call +30 210 346 5554 or message +30 698 131 9000 on WhatsApp or Viber. It can’t be booked online."),
+     ("Do you speak English?", "Yes."),
+     ("Where is the salon?", "Erisichthonos 3-5, Thiseio, central Athens, about 5 minutes on foot from Thiseio metro station.")],
+    [("Greek version", XE_EL), ("Hair salon in Athens", "/hair-salon-athens/"), ("All prices", "/services")],
+    "en", "Haircut for hair extensions",
+    head=alt_head(XE_EL, XE_EN), book=False,
+)
 
 
 EV = "Χτένισμα για εκδήλωση"
