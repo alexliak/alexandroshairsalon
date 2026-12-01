@@ -15,7 +15,7 @@ const content = {
     lead: 'Το Alexandros Hair Salon από μέσα, όπως είναι: οι θέσεις κουρέματος, το λούσιμο, η υποδοχή και ο χώρος αναμονής. Βρισκόμαστε στην Ερυσίχθονος 3-5, πέντε λεπτά με τα πόδια από το μετρό Θησείο.',
     book: 'Κράτηση ραντεβού',
     prices: 'Τιμές',
-    reviews: 'Κριτικές στο Google (4,6 ★)',
+    reviews: 'Κριτικές στο Google (4,7 ★)',
     map: 'Οδηγίες στον χάρτη',
     team: 'Ο Αλέξανδρος Λιακόπουλος και η ομάδα του κομμωτηρίου σάς περιμένουν στο Θησείο.',
     license: '© Alexandros Hair Salon. Οι φωτογραφίες ανήκουν στο κομμωτήριο. Για χρήση τους χρειάζεται άδεια, που μπορείτε να ζητήσετε από τη '
@@ -28,7 +28,7 @@ const content = {
     lead: 'Alexandros Hair Salon from the inside, as it is: the cutting stations, backwash, reception and waiting area. We are at Erisichthonos 3-5, a five-minute walk from Thiseio metro.',
     book: 'Book an appointment',
     prices: 'Prices',
-    reviews: 'Google reviews (4.6 ★)',
+    reviews: 'Google reviews (4.7 ★)',
     map: 'Directions on the map',
     team: 'Alexandros Liakopoulos and the salon team look forward to seeing you in Thiseio.',
     license: '© Alexandros Hair Salon. The photos belong to the salon. To use them, please ask for permission via the '

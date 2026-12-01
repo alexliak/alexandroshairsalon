@@ -28,7 +28,7 @@ const content = {
     reassure: ['Πληρωμή online ή στο κομμωτήριο', 'Online κράτηση 24/7'],
     artCaption: 'Θησείο · Αθήνα',
     stats: [
-      { big: '4,6 ★', small: 'βαθμολογία στο Google · κριτικές', go: 'reviews' },
+      { big: '4,7 ★', small: 'βαθμολογία στο Google · κριτικές', go: 'reviews' },
       { big: '24/7', small: 'online κράτηση, χωρίς τηλέφωνο', go: 'book' },
       { big: '5′', small: 'με τα πόδια από το μετρό Θησείο · χάρτης', go: 'map' }
     ],
@@ -91,7 +91,7 @@ const content = {
     reassure: ['Pay online or at the salon', 'Book online 24/7'],
     artCaption: 'Thiseio · Athens',
     stats: [
-      { big: '4.6 ★', small: 'rating on Google · read reviews', go: 'reviews' },
+      { big: '4.7 ★', small: 'rating on Google · read reviews', go: 'reviews' },
       { big: '24/7', small: 'online booking, no phone call needed', go: 'book' },
       { big: '5′', small: 'walk from Thiseio metro · map', go: 'map' }
     ],
